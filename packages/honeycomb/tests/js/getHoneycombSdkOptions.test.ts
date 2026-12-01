@@ -1,6 +1,6 @@
 import type { Instrumentation, InstrumentationConfig } from "@opentelemetry/instrumentation";
 import { InMemorySpanExporter, type SpanProcessor } from "@opentelemetry/sdk-trace";
-import { test } from "vitest";
+import { assert, test } from "vitest";
 import { FetchRequestPipeline } from "../../src/js/FetchRequestPipeline.ts";
 import { GlobalAttributeSpanProcessor } from "../../src/js/GlobalAttributeSpanProcessor.ts";
 import { ProxyTraceExporter } from "../../src/js/ProxyTraceExporter.ts";
@@ -372,9 +372,9 @@ test.concurrent("when a proxy is provided, disable the default exporters and add
     expect(result.disableDefaultLogExporter).toBe(true);
     expect(result.traceExporters).toHaveLength(1);
 
-    const exporter = result.traceExporters![0] as ProxyTraceExporter;
+    const exporter = result.traceExporters![0];
 
-    expect(exporter).toBeInstanceOf(ProxyTraceExporter);
+    assert(exporter instanceof ProxyTraceExporter);
     expect(exporter.url).toBe("https://my-proxy.com/v1/traces");
     expect(exporter.credentials).toBe("include");
 });
@@ -401,7 +401,9 @@ test.concurrent("when a proxy and credentials are provided, the proxy trace expo
         credentials: "same-origin"
     });
 
-    const exporter = result.traceExporters![0] as ProxyTraceExporter;
+    const exporter = result.traceExporters![0];
+
+    assert(exporter instanceof ProxyTraceExporter);
 
     expect(exporter.credentials).toBe("same-origin");
 });
@@ -436,7 +438,9 @@ test.concurrent("when a transformer changes the endpoint, the proxy trace export
         ]
     });
 
-    const exporter = result.traceExporters![0] as ProxyTraceExporter;
+    const exporter = result.traceExporters![0];
+
+    assert(exporter instanceof ProxyTraceExporter);
 
     expect(exporter.url).toBe("https://my-other-proxy.com/otlp");
     expect(exporter.headers["x-foo"]).toBe("bar");
