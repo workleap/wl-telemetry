@@ -20,16 +20,16 @@
         "@workleap/honeycomb": "workspace:*",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-router-dom": "7.18.6"
+        "react-router-dom": "7.18.7"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.4",
-        "@rspack/core": "2.3.4",
-        "@types/node": "26.6.6",
-        "@types/react": "19.3.0",
+        "@rsbuild/core": "2.3.7",
+        "@rspack/core": "2.3.5",
+        "@types/node": "26.6.11",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@workleap/browserslist-config": "3.1.0",
-        "@workleap/rsbuild-configs": "5.1.4",
+        "@workleap/rsbuild-configs": "5.1.5",
         "@workleap/typescript-configs": "5.2.1",
         "browserslist": "4.29.6",
         "copyfiles": "2.4.1",
