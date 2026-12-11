@@ -14,7 +14,7 @@ Don't create your own instance of `TelemetryClient`, use the `initializeTelemetr
 ## Reference
 
 ```ts
-const client = new TelemetryClient(logRocketClient?, honeycombClient?, mixpanelClient?);
+const client = new TelemetryClient(logRocketClient?, honeycombClient?, mixpanelClient?, telemetryContext?);
 ```
 
 ### Parameters
@@ -22,12 +22,14 @@ const client = new TelemetryClient(logRocketClient?, honeycombClient?, mixpanelC
 - `logRocketClient`: An optional [LogRocketInstrumentationClient](./LogRocketInstrumentationClient.md) instance.
 - `honeycombClient`: An optional [HoneycombInstrumentationClient](./HoneycombInstrumentationClient.md) instance.
 - `mixpanelClient`: An optional [MixpanelClient](./MixpanelClient.md) instance.
+- `telemetryContext`: An optional telemetry context.
 
 ### Getters
 
 - `logRocketClient`: Return the [LogRocketInstrumentationClient](./LogRocketInstrumentationClient.md) instance.
 - `honeycombClient`: Return the [HoneycombInstrumentationClient](./HoneycombInstrumentationClient.md) instance.
 - `mixpanelClient`: Return the [MixpanelClient](./MixpanelClient.md) instance.
+- `telemetryContext`: Return the telemetry context, whose `telemetryId` and `deviceId` are set on every Honeycomb span, LogRocket session and Mixpanel event.
 
 ## Usage
 
@@ -65,4 +67,15 @@ const client = useTelemetryClient();
 client.mixpanel.setGlobalEventProperties({
     "User Id": "123"
 });
+```
+
+### Telemetry context
+
+```ts !#5-6
+import { useTelemetryClient } from "@workleap/telemetry/react";
+
+const client = useTelemetryClient();
+
+const telemetryId = client.telemetryContext?.telemetryId;
+const deviceId = client.telemetryContext?.deviceId;
 ```

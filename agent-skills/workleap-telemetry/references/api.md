@@ -83,6 +83,7 @@ Main interface to access platform-specific clients.
 | `logRocket` | `LogRocketInstrumentationClient \| undefined` | LogRocket client if configured |
 | `honeycomb` | `HoneycombInstrumentationClient \| undefined` | Honeycomb client if configured |
 | `mixpanel` | `MixpanelClient \| undefined` | Mixpanel client if configured |
+| `telemetryContext` | `TelemetryContext \| undefined` | Telemetry id and device id shared by every platform |
 
 ### React Hook
 

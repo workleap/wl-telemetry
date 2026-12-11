@@ -137,5 +137,5 @@ export function initializeTelemetry(productFamily: ProductFamily, options: Initi
         });
     }
 
-    return new TelemetryClientImpl(logRocketClient, honeycombClient, mixpanelClient);
+    return new TelemetryClientImpl(logRocketClient, honeycombClient, mixpanelClient, telemetryContext);
 }
