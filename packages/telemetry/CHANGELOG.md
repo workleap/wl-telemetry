@@ -1,5 +1,11 @@
 # @workleap/telemetry
 
+## 4.3.0
+
+### Minor Changes
+
+- [#314](https://github.com/workleap/wl-telemetry/pull/314) [`ce44140`](https://github.com/workleap/wl-telemetry/commit/ce44140fff6c4b5a5f7f9ee18431466608e21f65) Thanks [@hcodo](https://github.com/hcodo)! - `TelemetryClient` exposes the `telemetryId` and `deviceId` shared by Honeycomb, LogRocket and Mixpanel, so an application can set them on telemetry it sends by other means.
+
 ## 4.2.5
 
 ### Patch Changes
