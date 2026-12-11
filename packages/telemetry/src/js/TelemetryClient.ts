@@ -23,10 +23,16 @@ export interface TelemetryClient {
     get mixpanel(): MixpanelClient | undefined;
 
     /**
-     * The context shared by the platforms: its telemetry id and device id are the ones set on every Honeycomb span, LogRocket session and Mixpanel event.
+     * The telemetry id set on every Honeycomb span, LogRocket session and Mixpanel event.
      * @see {@link https://workleap.github.io/wl-telemetry}
      */
-    readonly telemetryContext?: TelemetryContext;
+    readonly telemetryId?: string;
+
+    /**
+     * The device id set on every Honeycomb span, LogRocket session and Mixpanel event.
+     * @see {@link https://workleap.github.io/wl-telemetry}
+     */
+    readonly deviceId?: string;
 }
 
 export class TelemetryClientImpl implements TelemetryClient {
@@ -54,7 +60,11 @@ export class TelemetryClientImpl implements TelemetryClient {
         return this.#mixpanelClient;
     }
 
-    get telemetryContext() {
-        return this.#telemetryContext;
+    get telemetryId() {
+        return this.#telemetryContext?.telemetryId;
+    }
+
+    get deviceId() {
+        return this.#telemetryContext?.deviceId;
     }
 }

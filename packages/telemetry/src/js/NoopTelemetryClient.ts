@@ -20,7 +20,11 @@ export class NoopTelemetryClient implements TelemetryClient {
         return this.#mixpanelClient;
     }
 
-    get telemetryContext() {
+    get telemetryId() {
+        return undefined;
+    }
+
+    get deviceId() {
         return undefined;
     }
 }

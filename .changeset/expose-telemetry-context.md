@@ -2,4 +2,4 @@
 "@workleap/telemetry": minor
 ---
 
-`TelemetryClient` exposes the `telemetryContext` shared by Honeycomb, LogRocket and Mixpanel, so an application can set the same telemetry id and device id on telemetry it sends by other means.
+`TelemetryClient` exposes the `telemetryId` and `deviceId` shared by Honeycomb, LogRocket and Mixpanel, so an application can set them on telemetry it sends by other means.

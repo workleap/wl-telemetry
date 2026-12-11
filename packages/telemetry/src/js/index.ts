@@ -27,4 +27,3 @@ export { NoopMixpanelClient, type CreateMixpanelTrackingFunctionOptions, type In
 export { initializeTelemetry, type InitializeTelemetryOptions } from "./initializeTelemetry.ts";
 export { NoopTelemetryClient } from "./NoopTelemetryClient.ts";
 export type { TelemetryClient } from "./TelemetryClient.ts";
-export type { TelemetryContext } from "@workleap-telemetry/core";

@@ -29,7 +29,8 @@ const client = new TelemetryClient(logRocketClient?, honeycombClient?, mixpanelC
 - `logRocketClient`: Return the [LogRocketInstrumentationClient](./LogRocketInstrumentationClient.md) instance.
 - `honeycombClient`: Return the [HoneycombInstrumentationClient](./HoneycombInstrumentationClient.md) instance.
 - `mixpanelClient`: Return the [MixpanelClient](./MixpanelClient.md) instance.
-- `telemetryContext`: Return the telemetry context, whose `telemetryId` and `deviceId` are set on every Honeycomb span, LogRocket session and Mixpanel event.
+- `telemetryId`: Return the telemetry id set on every Honeycomb span, LogRocket session and Mixpanel event.
+- `deviceId`: Return the device id set on every Honeycomb span, LogRocket session and Mixpanel event.
 
 ## Usage
 
@@ -69,13 +70,13 @@ client.mixpanel.setGlobalEventProperties({
 });
 ```
 
-### Telemetry context
+### Telemetry id and device id
 
 ```ts !#5-6
 import { useTelemetryClient } from "@workleap/telemetry/react";
 
 const client = useTelemetryClient();
 
-const telemetryId = client.telemetryContext?.telemetryId;
-const deviceId = client.telemetryContext?.deviceId;
+const telemetryId = client.telemetryId;
+const deviceId = client.deviceId;
 ```
