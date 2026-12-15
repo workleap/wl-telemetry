@@ -1,5 +1,13 @@
 # @workleap/telemetry
 
+## 4.3.1
+
+### Patch Changes
+
+- [#316](https://github.com/workleap/wl-telemetry/pull/316) [`356d3c0`](https://github.com/workleap/wl-telemetry/commit/356d3c081ef9ff37b37eef8c407baca7517f8713) Thanks [@claude](https://github.com/apps/claude)! - Updated dependencies to their latest versions.
+- Updated dependencies [[`356d3c0`](https://github.com/workleap/wl-telemetry/commit/356d3c081ef9ff37b37eef8c407baca7517f8713)]:
+  - @workleap/logrocket@4.1.5
+
 ## 4.3.0
 
 ### Minor Changes
