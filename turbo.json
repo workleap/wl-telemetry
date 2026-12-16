@@ -2,6 +2,10 @@
     "$schema": "./node_modules/turbo/schema.json",
     "ui": "tui",
     "tasks": {
+        "transit": {
+            "dependsOn": ["^transit"],
+            "outputs": []
+        },
         "dev": {
             "cache": false,
             "persistent": true
@@ -29,13 +33,15 @@
             "outputs": ["node_modules/.cache/tsbuildinfo.json"]
         },
         "typecheck": {
+            "dependsOn": ["transit"],
             "inputs": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx", "*.ts", "tsconfig.json", "tsconfig.build.json"],
             "outputs": ["node_modules/.cache/tsbuildinfo.json"]
         },
         "//#syncpack": {
-            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json"]
+            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json", "tooling/**/package.json"]
         },
         "test": {
+            "dependsOn": ["transit"],
             "outputs": ["node_modules/.cache/vitest/**"]
         }
     }

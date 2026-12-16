@@ -1,5 +1,5 @@
 import { loadEnv } from "@rsbuild/core";
-import { defineDevConfig } from "@workleap/rsbuild-configs";
+import { defineDevConfig } from "@tooling/rsbuild-config";
 import fs from "node:fs";
 import path from "node:path";
 

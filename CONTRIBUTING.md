@@ -28,7 +28,7 @@ To be understand the relationships between the commands, have a look at this rep
 
 ## Project overview
 
-This project is split into two major sections, [packages/](./packages) and [samples/](./samples).
+This project is split into three major sections, [packages/](./packages), [samples/](./samples) and [tooling/](./tooling).
 
 ### Packages
 
@@ -43,6 +43,15 @@ You'll find 3 samples:
 - `all-platforms`: A sample application showcasing the integrations of all Workleap's telemetry platforms.
 - `honeycomb-api-key`: A sample application authenticating traces with an Honeycomb [API key](https://docs.honeycomb.io/get-started/configure/environments/manage-api-keys/).
 - `honeycomb-proxy`: A sample application using a proxy to forward traces to Honeycomb
+
+### Tooling
+
+Under [tooling/](tooling/) are the private configuration packages shared by the packages and the samples. They are never published.
+
+- `typescript-config`: The TypeScript configuration that every `tsconfig.json` file extends.
+- `rslib-config`: The Rslib configuration of the packages.
+- `rsbuild-config`: The Rsbuild configurations of the sample applications.
+- `browserslist-config`: The browser targets of the sample applications.
 
 ## Installation
 
@@ -458,7 +467,7 @@ The following workflows are available with GitHub:
 
 We use [GitHub Actions](https://docs.github.com/en/actions) for this repository.
 
-You can find the configuration is in the `.github/workflows` folder and the build results are available [here](https://github.com/workleap/wl-web-configs/actions).
+You can find the configuration is in the `.github/workflows` folder and the build results are available [here](https://github.com/workleap/wl-telemetry/actions).
 
 We currently have 2 builds configured:
 
