@@ -39,13 +39,13 @@
         "update-outdated-deps:update-version": "pnpm update -r --latest !logrocket-fuzzy-search-sanitizer !@opentelemetry/*",
         "update-outdated-deps:pin-package-manager": "node .github/scripts/pinPackageManagerHash.ts",
         "update-outdated-deps:update-peers": "syncpack fix",
-        "update-outdated-deps:fix-pkg-json": "oxfmt \"package.json\" \"packages/*/package.json\" \"samples/**/package.json\""
+        "update-outdated-deps:fix-pkg-json": "oxfmt \"package.json\" \"packages/*/package.json\" \"samples/**/package.json\" \"tooling/*/package.json\""
     },
     "devDependencies": {
         "@changesets/changelog-github": "2.0.1",
         "@changesets/cli": "3.1.0",
+        "@tooling/typescript-config": "workspace:*",
         "@types/node": "26.6.11",
-        "@workleap/typescript-configs": "5.2.1",
         "agent-browser": "0.45.0",
         "oxfmt": "0.82.0",
         "oxlint": "1.97.0",

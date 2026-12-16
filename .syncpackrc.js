@@ -28,6 +28,12 @@ export default {
             label: "Samples should pin dependencies and devDependencies."
         },
         {
+            packages: ["@tooling/*"],
+            dependencyTypes: ["prod", "dev"],
+            range: "",
+            label: "Tooling packages should pin dependencies and devDependencies."
+        },
+        {
             packages: ["workspace-root"],
             dependencyTypes: ["dev"],
             range: "",
