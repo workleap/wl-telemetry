@@ -43,7 +43,7 @@ jobs:
       - name: Select the Changesets mode
         id: select-mode
         # "version" when changesets are pending, "publish" when a package version is not on npm yet, "none" otherwise.
-        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
   version:
     needs: select-mode
@@ -77,7 +77,7 @@ jobs:
       - name: Create release Pull Request
         # changesets/action v2 is required by @changesets/cli v3.
         # Pinned to a commit hash rather than a tag because this step holds contents: write.
-        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           commit-message: "ci(changesets): version packages"
           pr-title: "Changeset: New Version"
@@ -119,7 +119,7 @@ jobs:
 
       - name: Pack packages
         id: pack
-        uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
@@ -158,6 +158,6 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Publish to NPM
-        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
