@@ -17,10 +17,10 @@
         "core-js": "3.51.0"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.9",
+        "@rsbuild/core": "2.3.10",
         "@rspack/core": "2.3.7",
         "@tooling/typescript-config": "workspace:*",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "typescript": "7.0.2"
     }
 }
